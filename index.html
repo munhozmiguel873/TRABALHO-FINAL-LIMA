@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Portal MIGUEL: Notícias quentes sobre anime, jogos e filmes. Destaque: Dragon Ball Legends em PT-BR!"
+    />
+    <title>MIGUEL - Portal Notícias</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <!-- Adicionado para SEO -->
+    <meta property="og:title" content="MIGUEL - Portal Notícias" />
+    <meta
+      property="og:description"
+      content="Atualizações de anime, jogos e filmes em dezembro 2025."
+    />
+    <meta
+      property="og:image"
+      content="https://ovicio.com.br/wp-content/uploads/2025/11/20251119-dragon-ball-legends-ovicio-730x365.webp"
+    />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo">
+          <div class="logo-text">
+            <div class="brand">MIGUEL</div>
+            <div class="sub">PORTAL NOTÍCIAS</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <form class="search" onsubmit="searchNews(event); return false;">
+          <input id="q" type="search" placeholder="O Que Procura" />
+          <button aria-label="Pesquisar">🔍</button>
+        </form>
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">≡</button>
+        <nav class="tags" id="mainNav">
+          <a class="tag primary" href="index.html">Início</a>
+          <a class="tag" href="anime.html">Anime</a>
+          <a class="tag" href="jogos.html">Jogos</a>
+          <div class="tag has-submenu">
+            <a href="filmes.html">Filmes ▾</a>
+            <div class="submenu" aria-hidden="true">
+              <a href="filmes.html">Lançamentos</a>
+              <a href="#">Críticas</a>
+              <a href="#">Listas</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <div class="actions">
+          <a class="btn outline" href="contato.html">Contato</a>
+          <a class="btn outline" href="acesso.html">Acessar</a>
+          <a class="btn outline" href="ajuda.html">Ajuda</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+      <!-- DESTAQUE -->
+      <section class="featured">
+        <article class="hero">
+          <picture>
+            <source type="image/webp"
+              srcset="https://sm.ign.com/ign_br/screenshot/default/ogp_1emg.jpg"
+              sizes="(max-width: 200px) 100vw, 50vw">
+            <img
+              src="https://sm.ign.com/ign_br/screenshot/default/ogp_1emg.jpg"
+              alt="Dragon Ball Legends"
+              loading="lazy" />
+          </picture>
+          <div class="hero-text">
+            <h2>
+              Dragon Ball Legends recebe localização em português do Brasil
+            </h2>
+            <p class="meta">
+              Atualização totalmente localizada em PT-BR — Ontem<grok-card
+                data-id="19ec13"
+                data-type="citation_card"
+              ></grok-card>
+            </p>
+            <p>
+              A Bandai Namco lançou a grande atualização com menus, diálogos e
+              tutoriais em PT-BR, tornando o jogo mais acessível para fãs
+              brasileiros. Celebre na CCXP 2025 com estande oficial e brindes
+              exclusivos!<grok-card
+                data-id="ee9773"
+                data-type="citation_card"
+              ></grok-card>
+            </p>
+            <a class="readmore" href="noticia.html">Leia mais »</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- GRID DE NOTÍCIAS -->
+      <section class="news-grid">
+        <h2 class="section-title">Últimas Notícias</h2>
+        <div class="grid-container">
+          <!-- Notícia 1 -->
+          <article class="news-card">
+            <div class="card-image">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6jtnupB2SrUQTyNWy81kjU_D90hs1dX11gQ&s"
+                alt="Dragon Ball Daima"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-content">
+              <h3>
+                <a href="noticia4.html"
+                  >Dragon Ball Daima é fora do cânone de Super, confirma
+                  Xenoverse</a
+                >
+              </h3>
+              <p class="card-meta">2 de dezembro de 2025</p>
+              <p>
+                Novo capítulo de Dragon Ball Xenoverse revela Daima como linha
+                temporal alternativa, resolvendo inconsistências como a fusão de
+                Supreme Kai.<grok-card
+                  data-id="68121b"
+                  data-type="citation_card"
+                ></grok-card>
+              </p>
+              <a href="noticia4.html" class="card-link">Leia mais →</a>
+            </div>
+          </article>
+
+          <!-- Notícia 2 -->
+          <article class="news-card">
+            <div class="card-image">
+              <img
+                src="https://t.ctcdn.com.br/iXfa7YscHoPw0JD8A2lJFk2taCU=/1024x576/smart/i893009.jpeg"
+                alt="Rumores atores Dragon Ball"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-content">
+              <h3>
+                <a href="noticia2.html"
+                  >Rumores sobre possíveis atores para live-action de Dragon
+                  Ball viralizam</a
+                >
+              </h3>
+              <p class="card-meta">1 de dezembro de 2025</p>
+              <p>
+                Nós perguntamos ao ator de Homem-Aranha se ele faria um filme do
+                anime Em entrevista ao AdoroCinema<grok-card
+                  data-id="bc0d8d"
+                  data-type="citation_card"
+                ></grok-card>
+              </p>
+              <a href="noticia2.html" class="card-link">Leia mais →</a>
+            </div>
+          </article>
+
+          <!-- Notícia 3 -->
+          <article class="news-card">
+            <div class="card-image">
+              <img
+                src="https://cdn.aptoide.com/imgs/1/2/7/127298dc8c39eee344efa75eaab19e8d_fgraphic.png"
+                alt="Atualização Legends"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-content">
+              <h3>
+                <a href="noticia3.html"
+                  >Nova atualização de Dragon Ball Legends traz melhorias e
+                  PT-BR</a
+                >
+              </h3>
+              <p class="card-meta">28 de novembro de 2025</p>
+              <p>
+                Além da localização, update inclui novos personagens e eventos
+                sazonais. Teste no estande da CCXP!<grok-card
+                  data-id="e6bd26"
+                  data-type="citation_card"
+                ></grok-card>
+              </p>
+              <a href="noticia3.html" class="card-link">Leia mais →</a>
+            </div>
+          </article>
+
+          <!-- Notícia 4 -->
+          <article class="news-card">
+            <div class="card-image">
+              <img
+                src="https://pop.proddigital.com.br/wp-content/uploads/sites/8/2023/01/design-sem-nome-3.png"
+                alt="Lançamentos Netflix"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-content">
+              <h3>
+                <a href="noticia6.html"
+                  >Lançamentos Netflix em novembro: Stranger Things 5 e animes
+                  quentes</a
+                >
+              </h3>
+              <p class="card-meta">25 de novembro de 2025</p>
+              <p>
+                Destaques incluem Round 6 S2, Frankenstein e novos animes como
+                Black Clover episódios finais. Perfeito para
+                maratonar!<grok-card
+                  data-id="c61bcf"
+                  data-type="citation_card"
+                ></grok-card>
+              </p>
+              <a href="noticia6.html" class="card-link">Leia mais →</a>
+            </div>
+          </article>
+
+          <!-- Notícia 5 -->
+          <article class="news-card">
+            <div class="card-image">
+              <img
+                src="https://i0.wp.com/www.otakupt.com/wp-content/uploads/2025/06/imagem-Estreias-anime-em-Julho-de-2025.jpg?fit=1920%2C1080&ssl=1"
+                alt="Novidades anime"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-content">
+              <h3>
+                <a href="noticia5.html"
+                  >Novidades do mundo anime: Estreias como Scarlet e Tatsuki
+                  Fujimoto 17-26</a
+                >
+              </h3>
+              <p class="card-meta">22 de novembro de 2025</p>
+              <p>
+                Filme Scarlet de Mamoru Hosoda estreia dia 21/11, e antologia de
+                Fujimoto (Chainsaw Man) chega na Prime Video.<grok-card
+                  data-id="d23cbb"
+                  data-type="citation_card"
+                ></grok-card>
+              </p>
+              <a href="noticia5.html" class="card-link">Leia mais →</a>
+            </div>
+          </article>
+
+          <!-- Notícia 6 -->
+          <article class="news-card">
+            <div class="card-image">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQw9yzmqnTFYVW9_ivEV7495ebr-6KgrxvRvw&s"
+                alt="Dicas jogos"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-content">
+              <h3>
+                <a href="noticia7.html"
+                  >Dicas de jogos para dezembro: Call of Duty Black Ops 7 e
+                  Kirby Air Riders</a
+                >
+              </h3>
+              <p class="card-meta">3 de dezembro de 2025</p>
+              <p>
+                Lançamentos como Black Ops 7 (14/11) e Hyrule Warriors dominam.
+                Dica: Comece com o modo campanha para imersão!<grok-card
+                  data-id="189e92"
+                  data-type="citation_card"
+                ></grok-card>
+              </p>
+              <a href="noticia7.html" class="card-link">Leia mais →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      function searchNews(event) {
+        const query = document.getElementById("q").value.toLowerCase();
+        const cards = document.querySelectorAll(".news-card");
+        cards.forEach((card) => {
+          const title = card.querySelector("h3").textContent.toLowerCase();
+          card.style.display = title.includes(query) ? "block" : "none";
+        });
+        if (!query) cards.forEach((card) => (card.style.display = "block"));
+      }
+
+      // Responsive nav toggle + submenu behavior (Sprint 3)
+      (function () {
+        const toggle = document.getElementById("navToggle");
+        const nav = document.getElementById("mainNav");
+        if (toggle && nav) {
+          toggle.addEventListener("click", function () {
+            const expanded = toggle.getAttribute("aria-expanded") === "true";
+            toggle.setAttribute("aria-expanded", String(!expanded));
+            nav.classList.toggle("show");
+          });
+        }
+
+        // Submenu clicks on small screens should expand instead of navigate
+        document.querySelectorAll(".has-submenu > a").forEach((link) => {
+          link.addEventListener("click", function (e) {
+            if (window.innerWidth <= 900) {
+              e.preventDefault();
+              const parent = link.parentElement;
+              parent.classList.toggle("open");
+            }
+          });
+        });
+
+        // Close nav when clicking outside (mobile)
+        document.addEventListener("click", function (e) {
+          if (!nav || !toggle) return;
+          const target = e.target;
+          if (!nav.contains(target) && !toggle.contains(target)) {
+            nav.classList.remove("show");
+            toggle.setAttribute("aria-expanded", "false");
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Acessar - MIGUEL Portal Notícias</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo">
+          <div class="logo-text">
+            <div class="brand">MIGUEL</div>
+            <div class="sub">PORTAL NOTÍCIAS</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <form class="search" onsubmit="searchNews(event); return false;">
+          <input id="q" type="search" placeholder="O Que Procura" />
+          <button aria-label="Pesquisar">🔍</button>
+        </form>
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">≡</button>
+        <nav class="tags" id="mainNav">
+          <a class="tag primary" href="index.html">Início</a>
+          <a class="tag" href="anime.html">Anime</a>
+          <a class="tag" href="jogos.html">Jogos</a>
+          <div class="tag has-submenu">
+            <a href="filmes.html">Filmes ▾</a>
+            <div class="submenu" aria-hidden="true">
+              <a href="filmes.html">Lançamentos</a>
+              <a href="#">Críticas</a>
+              <a href="#">Listas</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <div class="actions">
+          <a class="btn outline" href="contato.html">Contato</a>
+          <a class="btn outline" href="acesso.html">Acessar</a>
+          <a class="btn outline" href="ajuda.html">Ajuda</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="featured">
+        <article class="hero">
+          <div class="hero-text">
+            <h2>Página de Acesso (placeholder)</h2>
+            <p class="meta">Exemplo de formulário de login</p>
+            <p>
+              Esta é uma página de exemplo. Você pode integrar seu sistema de
+              autenticação aqui.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <section class="contact-form">
+        <form
+          action="#"
+          method="post"
+          onsubmit="alert('Login não funcional - placeholder.'); return false;"
+        >
+          <label for="user">Usuário / Email</label>
+          <input
+            id="user"
+            name="user"
+            type="text"
+            placeholder="Seu usuário"
+            required
+          />
+
+          <label for="pass">Senha</label>
+          <input
+            id="pass"
+            name="pass"
+            type="password"
+            placeholder="Senha"
+            required
+          />
+
+          <button class="readmore" type="submit">Entrar</button>
+        </form>
+      </section>
+
+      <footer class="site-footer">
+        <div>© 2025 MIGUEL - Portal Notícias</div>
+      </footer>
+    </main>
+    <script>
+      function searchNews(event) {
+        const q = document.getElementById('q');
+        const query = q ? q.value.toLowerCase() : '';
+        const cards = document.querySelectorAll('.news-card');
+        cards.forEach((card) => {
+          const titleEl = card.querySelector('h3');
+          const title = titleEl ? titleEl.textContent.toLowerCase() : '';
+          card.style.display = title.includes(query) ? 'block' : 'none';
+        });
+        if (!query) cards.forEach((card) => (card.style.display = 'block'));
+      }
+
+      (function () {
+        const toggle = document.getElementById('navToggle');
+        const nav = document.getElementById('mainNav');
+        if (toggle && nav) {
+          toggle.addEventListener('click', function () {
+            const expanded = toggle.getAttribute('aria-expanded') === 'true';
+            toggle.setAttribute('aria-expanded', String(!expanded));
+            nav.classList.toggle('show');
+          });
+        }
+        document.querySelectorAll('.has-submenu > a').forEach((link) => {
+          link.addEventListener('click', function (e) {
+            if (window.innerWidth <= 900) {
+              e.preventDefault();
+              const parent = link.parentElement;
+              parent.classList.toggle('open');
+            }
+          });
+        });
+        document.addEventListener('click', function (e) {
+          if (!nav || !toggle) return;
+          const target = e.target;
+          if (!nav.contains(target) && !toggle.contains(target)) {
+            nav.classList.remove('show');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

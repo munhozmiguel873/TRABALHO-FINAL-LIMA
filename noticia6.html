@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Netflix – Lançamentos de Novembro | MIGUEL</title>
+		<link rel="stylesheet" href="style.css" />
+		<link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo">
+          <div class="logo-text">
+            <div class="brand">MIGUEL</div>
+            <div class="sub">PORTAL NOTÍCIAS</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <form class="search" onsubmit="searchNews(event); return false;">
+          <input id="q" type="search" placeholder="O Que Procura" />
+          <button aria-label="Pesquisar">🔍</button>
+        </form>
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">≡</button>
+        <nav class="tags" id="mainNav">
+          <a class="tag primary" href="index.html">Início</a>
+          <a class="tag" href="anime.html">Anime</a>
+          <a class="tag" href="jogos.html">Jogos</a>
+          <div class="tag has-submenu">
+            <a href="filmes.html">Filmes ▾</a>
+            <div class="submenu" aria-hidden="true">
+              <a href="filmes.html">Lançamentos</a>
+              <a href="#">Críticas</a>
+              <a href="#">Listas</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <div class="actions">
+          <a class="btn outline" href="contato.html">Contato</a>
+          <a class="btn outline" href="acesso.html">Acessar</a>
+          <a class="btn outline" href="ajuda.html">Ajuda</a>
+        </div>
+      </div>
+    </header>
+
+		<main class="container">
+			<article class="article">
+				<figure class="hero">
+					<img src="https://tm.ibxk.com.br/2024/10/25/25145709428243.jpg?ims=1280x605/filters:quality(80)"
+					     width="800" height="300" alt="Lançamentos da Netflix em novembro" />
+				</figure>
+
+				<p class="byline"><strong>Gabriel Vieira</strong> • 25 de novembro de 2025</p>
+
+				<h1>Netflix recebe filmes e séries de peso em novembro</h1>
+
+				<p class="meta">A Netflix confirmou os lançamentos do mês e, entre filmes e séries de destaque, assinantes poderão conferir desde produções originais aguardadas até sucessos que chegam ao catálogo pela primeira vez.</p>
+
+				<p>Como já era esperado pelos fãs, novembro traz títulos que prometem movimentar o streaming. Entre estreias de suspense, fantasia e ficção científica, o mês é considerado um dos mais fortes do ano na plataforma.</p>
+
+				<p>Além disso, novas temporadas de séries populares chegam com episódios inéditos, enquanto filmes premiados entram no catálogo para fortalecer o catálogo da Netflix para o fim do ano.</p>
+
+				<div class="info-box">
+					<h4>Principais destaques</h4>
+					<p>• Grandes filmes com elenco de peso<br>
+					   • Séries aguardadas retornando com novas temporadas<br>
+					   • Diversos títulos exclusivos chegando ao catálogo</p>
+				</div>
+
+				<!-- Seção de downloads: links para PDFs -->
+				<section class="downloads" style="margin:18px 0;padding:12px;border:1px solid #eee;background:#fafafa;">
+					<h4 style="margin:0 0 8px 0">Downloads (PDF)</h4>
+					<ul style="margin:0;padding-left:18px;">
+						<li><a href="files/guia-netflix-novembro-2025.pdf" download="guia-netflix-novembro-2025.pdf" target="_blank" rel="noopener">Guia de Lançamentos — Novembro 2025 (PDF)</a></li>
+						<li><a href="files/resumo-lancamentos.pdf" download="resumo-lancamentos.pdf" target="_blank" rel="noopener">Resumo de Lançamentos (PDF)</a></li>
+						<li><a href="files/cronograma-eventos.pdf" download="cronograma-eventos.pdf" target="_blank" rel="noopener">Cronograma de Eventos (PDF)</a></li>
+					</ul>
+				</section>
+
+				<figure class="small-figure">
+                <iframe width="712" height="480" src="https://www.youtube.com/embed/5QtA_AZeqPI" title="Lançamentos da Netflix em Novembro de 2025 (Novos Filmes, Séries, e Documentários)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+				</figure>
+
+				<p>A plataforma segue atualizando sua biblioteca ao longo do mês, e novos anúncios podem ser revelados a qualquer momento para reforçar ainda mais o calendário de novidades.</p>
+
+				<div class="footer-actions">
+					<div class="meta">Leia também: <a href="index.html">Voltar para a página inicial</a></div>
+					<div class="notify">Receber notificações 🔔</div>
+				</div>
+			</article>
+		</main>
+		<script>
+			function searchNews(event) {
+				const q = document.getElementById('q');
+				const query = q ? q.value.toLowerCase() : '';
+				const cards = document.querySelectorAll('.news-card');
+				cards.forEach((card) => {
+					const titleEl = card.querySelector('h3');
+					const title = titleEl ? titleEl.textContent.toLowerCase() : '';
+					card.style.display = title.includes(query) ? 'block' : 'none';
+				});
+				if (!query) cards.forEach((card) => (card.style.display = 'block'));
+			}
+
+			(function () {
+				const toggle = document.getElementById('navToggle');
+				const nav = document.getElementById('mainNav');
+				if (toggle && nav) {
+					toggle.addEventListener('click', function () {
+						const expanded = toggle.getAttribute('aria-expanded') === 'true';
+						toggle.setAttribute('aria-expanded', String(!expanded));
+						nav.classList.toggle('show');
+					});
+				}
+				document.querySelectorAll('.has-submenu > a').forEach((link) => {
+					link.addEventListener('click', function (e) {
+						if (window.innerWidth <= 900) {
+							e.preventDefault();
+							const parent = link.parentElement;
+							parent.classList.toggle('open');
+						}
+					});
+				});
+				document.addEventListener('click', function (e) {
+					if (!nav || !toggle) return;
+					const target = e.target;
+					if (!nav.contains(target) && !toggle.contains(target)) {
+						nav.classList.remove('show');
+						toggle.setAttribute('aria-expanded', 'false');
+					}
+				});
+			})();
+		</script>
+	</body>
+</html>

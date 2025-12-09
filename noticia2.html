@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tom Holland em Dragon Ball? | MIGUEL</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo">
+          <div class="logo-text">
+            <div class="brand">MIGUEL</div>
+            <div class="sub">PORTAL NOTÍCIAS</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <form class="search" onsubmit="searchNews(event); return false;">
+          <input id="q" type="search" placeholder="O Que Procura" />
+          <button aria-label="Pesquisar">🔍</button>
+        </form>
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">≡</button>
+        <nav class="tags" id="mainNav">
+          <a class="tag primary" href="index.html">Início</a>
+          <a class="tag" href="anime.html">Anime</a>
+          <a class="tag" href="jogos.html">Jogos</a>
+          <div class="tag has-submenu">
+            <a href="filmes.html">Filmes ▾</a>
+            <div class="submenu" aria-hidden="true">
+              <a href="filmes.html">Lançamentos</a>
+              <a href="#">Críticas</a>
+              <a href="#">Listas</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <div class="actions">
+          <a class="btn outline" href="contato.html">Contato</a>
+          <a class="btn outline" href="acesso.html">Acessar</a>
+          <a class="btn outline" href="ajuda.html">Ajuda</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <article class="article">
+        <figure class="hero">
+          <picture>
+            <source type="image/webp" srcset="https://sm.ign.com/ign_br/screenshot/default/tom-holland-filme-dragon-ball-gohan_76aq.jpg" sizes="200px">
+            <img src="https://p2.trrsf.com/image/fget/cf/1548/0/images.terra.com/2025/10/16/654382160-5b77a4ce126ecff3fa758bce63c10eaf.jpg" alt="Tom Holland em Dragon Ball?" loading="lazy" />
+          </picture>
+        </figure>
+
+        <p class="byline">
+          <strong>Gabriel Vieira</strong> • 19 de novembro de 2025
+        </p>
+
+        <h1>Tom Holland em Dragon Ball?</h1>
+
+        <p class="meta">
+          Nós perguntamos ao ator de Homem-Aranha se ele faria um filme do anime
+          Em entrevista ao AdoroCinema, Tom Holland revelou se estrelaria um
+          live-action inspirado na saga Dragon Ball. Desde que assumiu o papel
+          do Homem-Aranha, Tom Holland virou um dos queridinhos de Hollywood e
+          requisitado em diferentes franquias além do universo Marvel. Mas você
+          já imaginou o ator em Dragon Ball? Isso provavelmente nunca
+          acontecerá.
+        </p>
+
+        <figure class="small-figure">
+          <img
+            src="https://p2.trrsf.com/image/fget/cf/1548/0/images.terra.com/2025/10/16/1146688430-4f8ae5047c8d5569d9062eb0029935ae.jpg"
+            width="450"
+            height="280"
+            alt="Banner informativo"
+          />
+        </figure>
+
+        <p>
+          Tom Holland comentou sobre a possibilidade de participar de um filme
+          live-action de Dragon Ball e disse que adoraria ver uma nova adaptação
+          da obra. A discussão surgiu após fãs imaginarem o ator no papel de
+          personagens do anime — algo que gerou debate, já que Hollywood tem
+          histórico polêmico de escalar atores brancos para papéis originalmente
+          asiáticos. Holland também lembrou que já trabalhou em um projeto
+          ligado ao mundo do anime: ele participou da dublagem do filme do
+          Studio Ghibli “O Mundo dos Pequeninos” (2010) no início de sua
+          carreira. O ator afirmou ser um grande admirador do estúdio, citando
+          obras como A Viagem de Chihiro e Princesa Mononoke.
+        </p>
+
+        <div class="footer-actions">
+          <div class="meta">
+            Leia também: <a href="index.html">Voltar para a página inicial</a>
+          </div>
+          <div class="notify">Receber notificações 🔔</div>
+        </div>
+      </article>
+    </main>
+    <script>
+      function searchNews(event) {
+        const q = document.getElementById('q');
+        const query = q ? q.value.toLowerCase() : '';
+        const cards = document.querySelectorAll('.news-card');
+        cards.forEach((card) => {
+          const titleEl = card.querySelector('h3');
+          const title = titleEl ? titleEl.textContent.toLowerCase() : '';
+          card.style.display = title.includes(query) ? 'block' : 'none';
+        });
+        if (!query) cards.forEach((card) => (card.style.display = 'block'));
+      }
+
+      (function () {
+        const toggle = document.getElementById('navToggle');
+        const nav = document.getElementById('mainNav');
+        if (toggle && nav) {
+          toggle.addEventListener('click', function () {
+            const expanded = toggle.getAttribute('aria-expanded') === 'true';
+            toggle.setAttribute('aria-expanded', String(!expanded));
+            nav.classList.toggle('show');
+          });
+        }
+        document.querySelectorAll('.has-submenu > a').forEach((link) => {
+          link.addEventListener('click', function (e) {
+            if (window.innerWidth <= 900) {
+              e.preventDefault();
+              const parent = link.parentElement;
+              parent.classList.toggle('open');
+            }
+          });
+        });
+        document.addEventListener('click', function (e) {
+          if (!nav || !toggle) return;
+          const target = e.target;
+          if (!nav.contains(target) && !toggle.contains(target)) {
+            nav.classList.remove('show');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

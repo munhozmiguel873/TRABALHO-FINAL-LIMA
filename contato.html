@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contato - MIGUEL Portal Notícias</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo">
+          <div class="logo-text">
+            <div class="brand">MIGUEL</div>
+            <div class="sub">PORTAL NOTÍCIAS</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <form class="search" onsubmit="searchNews(event); return false;">
+          <input id="q" type="search" placeholder="O Que Procura" />
+          <button aria-label="Pesquisar">🔍</button>
+        </form>
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">≡</button>
+        <nav class="tags" id="mainNav">
+          <a class="tag primary" href="index.html">Início</a>
+          <a class="tag" href="anime.html">Anime</a>
+          <a class="tag" href="jogos.html">Jogos</a>
+          <div class="tag has-submenu">
+            <a href="filmes.html">Filmes ▾</a>
+            <div class="submenu" aria-hidden="true">
+              <a href="filmes.html">Lançamentos</a>
+              <a href="#">Críticas</a>
+              <a href="#">Listas</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <div class="actions">
+          <a class="btn outline" href="contato.html">Contato</a>
+          <a class="btn outline" href="acesso.html">Acessar</a>
+          <a class="btn outline" href="ajuda.html">Ajuda</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+        <section class="featured">
+            <article class="hero">
+                <div class="hero-text">
+                    <h2>Fale com a equipe do Portal MIGUEL</h2>
+                    <p class="meta">Preencha o formulário abaixo e entraremos em contato.</p>
+                    <p>Use este canal para dúvidas, sugestões ou parcerias.</p>
+                </div>
+            </article>
+        </section>
+
+        <section class="contact-form">
+          <div class="contact-card" role="region" aria-labelledby="contactTitle">
+            <h3 id="contactTitle">Fale Conosco</h3>
+            <p class="lead">Preencha o formulário abaixo e nossa equipe retornará o contato o mais rápido possível.</p>
+            <form id="contactForm" action="#" method="post" novalidate>
+              <div>
+                <label for="nome">Nome</label>
+                <input id="nome" name="nome" type="text" placeholder="Seu nome" required />
+                <div class="form-field-error" data-for="nome" aria-live="polite"></div>
+              </div>
+
+              <div>
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="seu@email.com" required />
+                <div class="form-field-error" data-for="email" aria-live="polite"></div>
+              </div>
+
+              <div>
+                <label for="mensagem">Mensagem</label>
+                <textarea id="mensagem" name="mensagem" rows="6" placeholder="Escreva sua mensagem..." required></textarea>
+                <div class="form-field-error" data-for="mensagem" aria-live="polite"></div>
+              </div>
+
+              <div class="contact-actions">
+                <button class="readmore" type="submit">Enviar Mensagem</button>
+                <div class="form-message">
+                  <div class="form-success" id="formSuccess" role="status" aria-live="polite">Mensagem enviada com sucesso. Obrigado!</div>
+                  <div class="form-error" id="formError" role="alert" aria-live="assertive"></div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="news-section">
+            <h2>Outros contatos</h2>
+            <p>Telefone: (11) 99454-5567<br/>Email: contato@miguel-portal.com</p>
+        </section>
+
+        <footer class="site-footer">
+            <div>© 2025 MIGUEL - Portal Notícias</div>
+            <div class="notify">Receber notificações 🔔</div>
+                </footer>
+        </main>
+        <script>
+          function searchNews(event) {
+            const q = document.getElementById('q');
+            const query = q ? q.value.toLowerCase() : '';
+            const cards = document.querySelectorAll('.news-card');
+            cards.forEach((card) => {
+              const titleEl = card.querySelector('h3');
+              const title = titleEl ? titleEl.textContent.toLowerCase() : '';
+              card.style.display = title.includes(query) ? 'block' : 'none';
+            });
+            if (!query) cards.forEach((card) => (card.style.display = 'block'));
+          }
+
+          (function () {
+            const toggle = document.getElementById('navToggle');
+            const nav = document.getElementById('mainNav');
+            if (toggle && nav) {
+              toggle.addEventListener('click', function () {
+                const expanded = toggle.getAttribute('aria-expanded') === 'true';
+                toggle.setAttribute('aria-expanded', String(!expanded));
+                nav.classList.toggle('show');
+              });
+            }
+            document.querySelectorAll('.has-submenu > a').forEach((link) => {
+              link.addEventListener('click', function (e) {
+                if (window.innerWidth <= 900) {
+                  e.preventDefault();
+                  const parent = link.parentElement;
+                  parent.classList.toggle('open');
+                }
+              });
+            });
+            document.addEventListener('click', function (e) {
+              if (!nav || !toggle) return;
+              const target = e.target;
+              if (!nav.contains(target) && !toggle.contains(target)) {
+                nav.classList.remove('show');
+                toggle.setAttribute('aria-expanded', 'false');
+              }
+            });
+          })();
+
+          // Contact form handling: client-side validation and inline success message (simulated)
+          (function () {
+            const form = document.getElementById('contactForm');
+            if (!form) return;
+
+            const successEl = document.getElementById('formSuccess');
+            const errorEl = document.getElementById('formError');
+
+            function clearFieldErrors() {
+              document.querySelectorAll('.form-field-error').forEach(el => el.textContent = '');
+              if (errorEl) { errorEl.style.display = 'none'; errorEl.textContent = ''; }
+            }
+
+            form.addEventListener('submit', function (e) {
+              e.preventDefault();
+              clearFieldErrors();
+              // Use built-in HTML5 validation first
+              if (!form.checkValidity()) {
+                // Show per-field messages
+                Array.from(form.elements).forEach((el) => {
+                  if (el.willValidate && !el.checkValidity()) {
+                    const msg = el.validationMessage || 'Preencha este campo corretamente.';
+                    const err = document.querySelector(`.form-field-error[data-for="${el.id}"]`);
+                    if (err) err.textContent = msg;
+                  }
+                });
+                if (errorEl) { errorEl.style.display = 'block'; errorEl.textContent = 'Existem campos com erro. Corrija e tente novamente.'; }
+                // focus the first invalid field
+                const firstInvalid = form.querySelector(':invalid');
+                if (firstInvalid) firstInvalid.focus();
+                return;
+              }
+
+              // Simulate successful submission (no backend). Show success message and clear form.
+              if (successEl) {
+                successEl.style.display = 'block';
+                // hide after 5s
+                setTimeout(() => { successEl.style.display = 'none'; }, 5000);
+              }
+              form.reset();
+            });
+          })();
+        </script>
+</body>
+</html>

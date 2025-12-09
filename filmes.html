@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo">
+          <div class="logo-text">
+            <div class="brand">MIGUEL</div>
+            <div class="sub">PORTAL NOTÍCIAS</div>
+            		<link rel="stylesheet" href="style.css" />
+		            <link rel="icon" href="favicon.svg" type="image/svg+xml">
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <form class="search" onsubmit="searchNews(event); return false;">
+          <input id="q" type="search" placeholder="O Que Procura" />
+          <button aria-label="Pesquisar">🔍</button>
+        </form>
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">≡</button>
+        <nav class="tags" id="mainNav">
+          <a class="tag primary" href="index.html">Início</a>
+          <a class="tag" href="anime.html">Anime</a>
+          <a class="tag" href="jogos.html">Jogos</a>
+          <div class="tag has-submenu">
+            <a href="filmes.html">Filmes ▾</a>
+            <div class="submenu" aria-hidden="true">
+              <a href="filmes.html">Lançamentos</a>
+              <a href="#">Críticas</a>
+              <a href="#">Listas</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <div class="actions">
+          <a class="btn outline" href="contato.html">Contato</a>
+          <a class="btn outline" href="acesso.html">Acessar</a>
+          <a class="btn outline" href="ajuda.html">Ajuda</a>
+        </div>
+      </div>
+    </header>
+
+        <!-- Menu + Busca -->
+    <script>
+      function searchNews(event) {
+        const query = document.getElementById("q") ? document.getElementById("q").value.toLowerCase() : "";
+        const cards = document.querySelectorAll(".news-card");
+        cards.forEach((card) => {
+          const titleEl = card.querySelector("h3");
+          const title = titleEl ? titleEl.textContent.toLowerCase() : "";
+          card.style.display = title.includes(query) ? "block" : "none";
+        });
+        if (!query) cards.forEach((card) => (card.style.display = "block"));
+      }
+
+      // Responsive nav toggle + submenu behavior
+      (function () {
+        const toggle = document.getElementById("navToggle");
+        const nav = document.getElementById("mainNav");
+        if (toggle && nav) {
+          toggle.addEventListener("click", function () {
+            const expanded = toggle.getAttribute("aria-expanded") === "true";
+            toggle.setAttribute("aria-expanded", String(!expanded));
+            nav.classList.toggle("show");
+          });
+        }
+
+        document.querySelectorAll(".has-submenu > a").forEach((link) => {
+          link.addEventListener("click", function (e) {
+            if (window.innerWidth <= 900) {
+              e.preventDefault();
+              const parent = link.parentElement;
+              parent.classList.toggle("open");
+            }
+          });
+        });
+
+        document.addEventListener("click", function (e) {
+          if (!nav || !toggle) return;
+          const target = e.target;
+          if (!nav.contains(target) && !toggle.contains(target)) {
+            nav.classList.remove("show");
+            toggle.setAttribute("aria-expanded", "false");
+          }
+        });
+      })();
+    </script>
+
+    <main class="container">
+      <section class="featured">
+        <h1 class="section-title">Filmes</h1>
+        <p style="text-align: center; color: #888; margin: 2rem 0">
+          Em breve as melhores notícias e lançamentos de cinema!
+        </p>
+      </section>
+
+      <!-- Aqui você pode colocar o grid de notícias depois -->
+      <div class="grid-container">
+        <!-- Exemplo de card (pode repetir quantos quiser) -->
+        <!--
+      <article class="news-card">
+        <div class="card-image"><img src="img/filme.jpg" alt=""></div>
+        <div class="card-content">
+          <h3><a href="#">Título da notícia</a></h3>
+          <div class="card-meta">5 de dezembro de 2025</div>
+          <a href="#" class="card-link">Ler mais →</a>
+        </div>
+      </article>
+      --></div>
+    </main>
+
+    <footer
+      class="site-footer"
+      style="
+        text-align: center;
+        padding: 3rem 1rem;
+        color: #666;
+        margin-top: 5rem;
+        border-top: 1px solid #333;
+      "
+    >
+      © 2025 MIGUEL - Portal Notícias. Todos os direitos reservados.
+    </footer>
+  </body>
+</html>
